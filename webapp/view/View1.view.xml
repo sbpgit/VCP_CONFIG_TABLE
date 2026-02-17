@@ -1,0 +1,32 @@
+<mvc:View controllerName="vcpif.vcpconfigtable.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:l="sap.ui.layout">
+    <Page id="page" title="VCP Interfaces" titleAlignment="Center"  >
+        <content>
+
+        <List
+		items="{
+                            path: 'oModel>/INTERFACE_TABLE',
+                            parameters: {
+                                $count: true
+                            }
+                        }"
+	
+		 mode="SingleSelectMaster"  selectionChange="onItem">
+		<infoToolbar>
+		<Toolbar >
+		<SearchField  placeholder="Search here...."  liveChange="onSearchFilter" id="SearchField"  ></SearchField>
+		</Toolbar>
+		</infoToolbar>
+		<items>
+			<StandardListItem
+			
+				title="{oModel>SERVICE_DESC}"
+				type="Navigation"
+			
+				/>
+		</items>
+	</List>
+        </content>
+    </Page>
+</mvc:View>

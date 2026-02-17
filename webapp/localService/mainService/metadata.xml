@@ -1,0 +1,1322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="CatalogService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="LOCATION_STB" EntityType="CatalogService.LOCATION_STB"/>
+                <EntitySet Name="PRODUCT_STB" EntityType="CatalogService.PRODUCT_STB"/>
+                <EntitySet Name="DERIVECHAR_STB" EntityType="CatalogService.DERIVECHAR_STB"/>
+                <EntitySet Name="customer_group" EntityType="CatalogService.customer_group"/>
+                <EntitySet Name="MAINT_MRP_STB" EntityType="CatalogService.MAINT_MRP_STB"/>
+                <EntitySet Name="CLASS_C_STB" EntityType="CatalogService.CLASS_C_STB"/>
+                <EntitySet Name="PROD_CLASS_STB" EntityType="CatalogService.PROD_CLASS_STB"/>
+                <EntitySet Name="CHARC_DATA_STB" EntityType="CatalogService.CHARC_DATA_STB"/>
+                <EntitySet Name="CHARAC_VALUES_STB" EntityType="CatalogService.CHARAC_VALUES_STB"/>
+                <EntitySet Name="BOM_DEPN_STB" EntityType="CatalogService.BOM_DEPN_STB"/>
+                <EntitySet Name="ASS_COMP_STB" EntityType="CatalogService.ASS_COMP_STB"/>
+                <EntitySet Name="PROD_CONF_STB" EntityType="CatalogService.PROD_CONF_STB"/>
+                <EntitySet Name="MAT_LTE_MDATA_STB" EntityType="CatalogService.MAT_LTE_MDATA_STB"/>
+                <EntitySet Name="LOC_PRODID_STB" EntityType="CatalogService.LOC_PRODID_STB"/>
+                <EntitySet Name="SALESH_STB" EntityType="CatalogService.SALESH_STB"/>
+                <EntitySet Name="SALESH_CONFIG_STB" EntityType="CatalogService.SALESH_CONFIG_STB"/>
+                <EntitySet Name="MAST_DATA_NODE_STB" EntityType="CatalogService.MAST_DATA_NODE_STB"/>
+                <EntitySet Name="PVBLL_MAT_STB" EntityType="CatalogService.PVBLL_MAT_STB"/>
+                <EntitySet Name="OBJ_DEPEN_MAS_DATA_STB" EntityType="CatalogService.OBJ_DEPEN_MAS_DATA_STB"/>
+                <EntitySet Name="PROD_ACC_NODE_STB" EntityType="CatalogService.PROD_ACC_NODE_STB"/>
+                <EntitySet Name="config_interface_log" EntityType="CatalogService.config_interface_log"/>
+                <EntitySet Name="INTERFACE_TABLE" EntityType="CatalogService.INTERFACE_TABLE"/>
+                <EntitySet Name="CONFIG_INT_TAB" EntityType="CatalogService.CONFIG_INT_TAB"/>
+                <EntitySet Name="interface_log_table" EntityType="CatalogService.interface_log_table"/>
+                <EntitySet Name="Options" EntityType="CatalogService.Options"/>
+                <EntitySet Name="INTERFACE_TYPE1" EntityType="CatalogService.INTERFACE_TYPE1"/>
+                <EntitySet Name="INTERFACE_PARAMS" EntityType="CatalogService.INTERFACE_PARAMS"/>
+                <EntitySet Name="INTERFACE_PARAMS_VALUE" EntityType="CatalogService.INTERFACE_PARAMS_VALUE"/>
+                <EntitySet Name="INTERFACE_SERV_CONFIG" EntityType="CatalogService.INTERFACE_SERV_CONFIG"/>
+                <EntitySet Name="interface_ext_log" EntityType="CatalogService.interface_ext_log"/>
+                <EntitySet Name="Config_Job_Status" EntityType="CatalogService.Config_Job_Status"/>
+                <EntitySet Name="INTERFACELOGINFO" EntityType="CatalogService.INTERFACELOGINFO"/>
+                <EntitySet Name="partialproduct_header" EntityType="CatalogService.partialproduct_header"/>
+                <EntitySet Name="partialproduct_item" EntityType="CatalogService.partialproduct_item"/>
+                <EntitySet Name="PRODUCTION_CONSUMPTION" EntityType="CatalogService.PRODUCTION_CONSUMPTION"/>
+                <FunctionImport Name="VC_interface" Function="CatalogService.VC_interface"/>
+                <ActionImport Name="insertLocation" Action="CatalogService.insertLocation"/>
+                <ActionImport Name="insertCutomer" Action="CatalogService.insertCutomer"/>
+                <ActionImport Name="insertSalesOrder" Action="CatalogService.insertSalesOrder"/>
+                <ActionImport Name="insertClassCharac" Action="CatalogService.insertClassCharac"/>
+                <ActionImport Name="insertProduct" Action="CatalogService.insertProduct"/>
+                <ActionImport Name="insertPartialProduct" Action="CatalogService.insertPartialProduct"/>
+                <ActionImport Name="insertBomDepn" Action="CatalogService.insertBomDepn"/>
+                <ActionImport Name="insertVarientTable" Action="CatalogService.insertVarientTable"/>
+                <ActionImport Name="insertProductionConsumption" Action="CatalogService.insertProductionConsumption"/>
+                <ActionImport Name="insertSalesProductionOrder" Action="CatalogService.insertSalesProductionOrder"/>
+                <FunctionImport Name="deleteInterfaceLogs" Function="CatalogService.deleteInterfaceLogs"/>
+                <FunctionImport Name="process_dependency" Function="CatalogService.process_dependency"/>
+                <FunctionImport Name="vaildateEntity" Function="CatalogService.vaildateEntity"/>
+                <FunctionImport Name="pushToVCP" Function="CatalogService.pushToVCP"/>
+                <FunctionImport Name="ExportToVCP" Function="CatalogService.ExportToVCP"/>
+                <ActionImport Name="REPROCEDURE_S4_LOG" Action="CatalogService.REPROCEDURE_S4_LOG"/>
+            </EntityContainer>
+            <EntityType Name="LOCATION_STB">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="LOCATION_DESC" Type="Edm.String" MaxLength="30"/>
+                <Property Name="LOCATION_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="LATITUDE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="LONGITUTE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD4" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD5" Type="Edm.String" MaxLength="20"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="PRODUCT_STB">
+                <Key>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="PRODUCT_DESC"/>
+                    <PropertyRef Name="PRODUCT_TYPE"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="PRODUCT_DESC" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="PRODUCT_TYPE" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PRODUCT_FAMILY" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PRODUCT_GROUP" Type="Edm.String" MaxLength="20"/>
+                <Property Name="PRODUCT_MODEL" Type="Edm.String" MaxLength="20"/>
+                <Property Name="PRODUCT_MODEL_RANGE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="PRODUCT_SERIES" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD4" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD5" Type="Edm.String" MaxLength="20"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="DERIVECHAR_STB">
+                <Key>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="RECORD_TYPE"/>
+                    <PropertyRef Name="CLAUSE"/>
+                    <PropertyRef Name="DEP_NAME"/>
+                    <PropertyRef Name="CHAR_NUM"/>
+                    <PropertyRef Name="CHARVAL_NUM"/>
+                    <PropertyRef Name="SORT_COUNTER"/>
+                    <PropertyRef Name="CHAR_COUNTER"/>
+                    <PropertyRef Name="INT_CLS_NUMBER"/>
+                </Key>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="RECORD_TYPE" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="CLAUSE" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="DEP_NAME" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="CHAR_NUM" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CHARVAL_NUM" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="SORT_COUNTER" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="CHAR_COUNTER" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="INT_CLS_NUMBER" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CHARACTERISTIC_VALUE" Type="Edm.String" MaxLength="70"/>
+                <Property Name="OD_CONDITION" Type="Edm.String" MaxLength="2"/>
+                <Property Name="RULE_TYPE" Type="Edm.String" MaxLength="30"/>
+                <Property Name="CHANGE_NO" Type="Edm.String" MaxLength="12"/>
+                <Property Name="VALID_FROM" Type="Edm.Date"/>
+                <Property Name="VALID_TO" Type="Edm.Date"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="customer_group">
+                <Key>
+                    <PropertyRef Name="CUSTOMER_GROUP"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="CUSTOMER_GROUP" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="CUSTOMER_DESC" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD4" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD5" Type="Edm.String" MaxLength="20"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="MAINT_MRP_STB">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="MRP_GROUP"/>
+                </Key>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="MRP_GROUP" Type="Edm.String" MaxLength="4" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="CLASS_C_STB">
+                <Key>
+                    <PropertyRef Name="INT_CLS_NUMBER"/>
+                    <PropertyRef Name="CLASS_TYPE"/>
+                    <PropertyRef Name="CLASS"/>
+                    <PropertyRef Name="ZDESC"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="INT_CLS_NUMBER" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CLASS_TYPE" Type="Edm.String" MaxLength="3" Nullable="false"/>
+                <Property Name="CLASS" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="ZDESC" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="PROD_CLASS_STB">
+                <Key>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="CLINT"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="CLINT" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="CHARC_DATA_STB">
+                <Key>
+                    <PropertyRef Name="INT_CLS_NUMBER"/>
+                    <PropertyRef Name="INT_CHAR"/>
+                    <PropertyRef Name="CHAR_NAME"/>
+                    <PropertyRef Name="CHAR_DESC"/>
+                    <PropertyRef Name="CHAR_DATATYPE"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="INT_CLS_NUMBER" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="INT_CHAR" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CHAR_NAME" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="CHAR_DESC" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="CHAR_GROUP" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CHAR_DATATYPE" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="CHAR_CATEGORY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="MULTI_CHAR" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ENTRY_REQ" Type="Edm.String" MaxLength="1"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="CHARAC_VALUES_STB">
+                <Key>
+                    <PropertyRef Name="INT_CHAR"/>
+                    <PropertyRef Name="CHAR_VALUE"/>
+                    <PropertyRef Name="CHAR_VDESC"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="INT_CHAR" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CHAR_VALUE" Type="Edm.String" MaxLength="70" Nullable="false"/>
+                <Property Name="CHAR_VDESC" Type="Edm.String" MaxLength="70" Nullable="false"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="BOM_DEPN_STB">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="ITEM_NUM"/>
+                    <PropertyRef Name="COMPONENT"/>
+                    <PropertyRef Name="DEPENDENCY"/>
+                </Key>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="ITEM_NUM" Type="Edm.String" MaxLength="6" Nullable="false"/>
+                <Property Name="COMPONENT" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="DEPENDENCY" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="DEP_DESC" Type="Edm.String" MaxLength="30"/>
+                <Property Name="COMPONENT_QTY" Type="Edm.String" MaxLength="13"/>
+                <Property Name="VALID_FROM" Type="Edm.Date"/>
+                <Property Name="VALID_TO" Type="Edm.Date"/>
+                <Property Name="CHANGE_NO" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="ASS_COMP_STB">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="ASSEMBLY"/>
+                    <PropertyRef Name="SUB_COMP"/>
+                </Key>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="ASSEMBLY" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="SUB_COMP" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="COMP_TYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="PROD_DESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="COMPONENT_QTY" Type="Edm.String" MaxLength="18"/>
+                <Property Name="VALID_FROM" Type="Edm.Date"/>
+                <Property Name="VALID_TO" Type="Edm.Date"/>
+                <Property Name="CRITICAL_COMP" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGE_NO" Type="Edm.String" MaxLength="12"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="PROD_CONF_STB">
+                <Key>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="LOCATION_ID"/>
+                </Key>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PRODUCT_DESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PRODUCT_TYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="REF_PRODID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="MAT_LTE_MDATA_STB">
+                <Key>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="CLASS_NUM"/>
+                    <PropertyRef Name="CHARACTERSTIC_NUM"/>
+                    <PropertyRef Name="VALUE_NUM"/>
+                </Key>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="CLASS_NUM" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CHARACTERSTIC_NUM" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="VALUE_NUM" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="LOC_PRODID_STB">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="LOTSIZE_KEY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="PROCUREMENT_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="LOTSIZE" Type="Edm.Int32"/>
+                <Property Name="PLANNING_STRATEGY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="MRP_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="MRP_TYPE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="SALESH_STB">
+                <Key>
+                    <PropertyRef Name="SALES_DOCUMENT"/>
+                    <PropertyRef Name="SALES_DOCUMENT_ITEM"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="SALES_DOCUMENT" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_DOCUMENT_ITEM" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="DOC_CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="SCHEDULE_LINE_NO" Type="Edm.Int32"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="MATERIAL_VARIANT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="REASON_4REJECTION" Type="Edm.String" MaxLength="2"/>
+                <Property Name="UOM" Type="Edm.String" MaxLength="3"/>
+                <Property Name="CONFIRMED_QTY" Type="Edm.Int64"/>
+                <Property Name="QTY_UNITS" Type="Edm.Int64"/>
+                <Property Name="PROD_AVAILABILITY_DT" Type="Edm.Date"/>
+                <Property Name="NET_VALUE" Type="Edm.Double"/>
+                <Property Name="CUSTOMER_GROUP" Type="Edm.String" MaxLength="2"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="4"/>
+                <Property Name="DISTR_CHANNEL" Type="Edm.String" MaxLength="2"/>
+                <Property Name="DIVISION" Type="Edm.String" MaxLength="2"/>
+                <Property Name="SAL_DOCU_TYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="ITEM_CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="ITEM_CHANGE_DATE" Type="Edm.Date"/>
+                <Property Name="OPEN_ORDER" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHARG" Type="Edm.String" MaxLength="10"/>
+                <Property Name="IBP_CUSTOMER" Type="Edm.String" MaxLength="10"/>
+                <Property Name="NOT_PLANNING" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ON_HAND_STOCK" Type="Edm.String" MaxLength="1"/>
+                <Property Name="IN_TRANSIT" Type="Edm.String" MaxLength="1"/>
+                <Property Name="SHIP_FROM_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="40"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="40"/>
+                <Property Name="STOCK_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="TRANS_TO_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="TRANS_FROM_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="SALESH_CONFIG_STB">
+                <Key>
+                    <PropertyRef Name="SALES_DOCUMENT"/>
+                    <PropertyRef Name="SALES_DOCUMENT_ITEM"/>
+                    <PropertyRef Name="CHARACTERSTIC"/>
+                    <PropertyRef Name="CHARACTERSTIC_VALUE"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="SALES_DOCUMENT" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_DOCUMENT_ITEM" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="CHARACTERSTIC" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="CHARACTERSTIC_VALUE" Type="Edm.String" MaxLength="70" Nullable="false"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PROD_AVAILABILITY_DT" Type="Edm.Date"/>
+                <Property Name="CLASS" Type="Edm.String" MaxLength="18"/>
+                <Property Name="CLASS_NUM" Type="Edm.Int32"/>
+                <Property Name="CHARACTERSTIC_NUM" Type="Edm.Int32"/>
+                <Property Name="VALUE_NUM" Type="Edm.Int32"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="MAST_DATA_NODE_STB">
+                <Key>
+                    <PropertyRef Name="CHILD_NODE"/>
+                    <PropertyRef Name="PARENT_NODE"/>
+                </Key>
+                <Property Name="CHILD_NODE" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="PARENT_NODE" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="ACCESS_NODE" Type="Edm.String" MaxLength="50"/>
+                <Property Name="NODE_TYPE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="NODE_DESC" Type="Edm.String" MaxLength="200"/>
+                <Property Name="AUTH_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="UPPERLIMIT" Type="Edm.String" MaxLength="8"/>
+                <Property Name="LOWERLIMIT" Type="Edm.String" MaxLength="8"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="PVBLL_MAT_STB">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="ITM_NUM"/>
+                    <PropertyRef Name="COMPONENT"/>
+                </Key>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="ITM_NUM" Type="Edm.String" MaxLength="6" Nullable="false"/>
+                <Property Name="COMPONENT" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="STRUC_NODE" Type="Edm.String" MaxLength="50"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="OBJ_DEPEN_MAS_DATA_STB">
+                <Key>
+                    <PropertyRef Name="OBJ_DEP"/>
+                    <PropertyRef Name="OBJ_COUNTER"/>
+                    <PropertyRef Name="CLASS_NUM"/>
+                    <PropertyRef Name="CHAR_NUM"/>
+                    <PropertyRef Name="CHAR_COUNTER"/>
+                    <PropertyRef Name="CHARVAL_NUM"/>
+                </Key>
+                <Property Name="OBJ_DEP" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="OBJ_COUNTER" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="CLASS_NUM" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CHAR_NUM" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CHAR_COUNTER" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="CHARVAL_NUM" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="OD_CONDITION" Type="Edm.String" MaxLength="2"/>
+                <Property Name="ROW_ID" Type="Edm.String" MaxLength="5"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="PROD_ACC_NODE_STB">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                </Key>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="ACCESS_NODE" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="config_interface_log">
+                <Key>
+                    <PropertyRef Name="OPERATION"/>
+                    <PropertyRef Name="TIMESTAMP"/>
+                    <PropertyRef Name="DATA"/>
+                </Key>
+                <Property Name="SERVICE_NAME" Type="Edm.String" MaxLength="100"/>
+                <Property Name="OPERATION" Type="Edm.String" Nullable="false"/>
+                <Property Name="TIMESTAMP" Type="Edm.String" Nullable="false"/>
+                <Property Name="DATA" Type="Edm.String" Nullable="false"/>
+                <Property Name="STATUS" Type="Edm.String"/>
+                <Property Name="MESSAGE" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="INTERFACE_TABLE">
+                <Key>
+                    <PropertyRef Name="SERVICE_ID"/>
+                </Key>
+                <Property Name="SERVICE_ID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="SERVICE_NAME" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SERVICE_DESC" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="CONFIG_INT_TAB">
+                <Key>
+                    <PropertyRef Name="SERVICE_ID"/>
+                    <PropertyRef Name="INTERFACE_TYPE"/>
+                </Key>
+                <Property Name="SERVICE_ID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INTERFACE_TYPE" Type="Edm.Int32" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="interface_log_table">
+                <Key>
+                    <PropertyRef Name="SERVICE_ID"/>
+                    <PropertyRef Name="OPERATION"/>
+                    <PropertyRef Name="TIMESTAMP"/>
+                    <PropertyRef Name="DATA"/>
+                </Key>
+                <Property Name="SERVICE_ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="OPERATION" Type="Edm.String" Nullable="false"/>
+                <Property Name="TIMESTAMP" Type="Edm.String" Nullable="false"/>
+                <Property Name="DATA" Type="Edm.String" Nullable="false"/>
+                <Property Name="STATUS" Type="Edm.String"/>
+                <Property Name="MESSAGE" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="Options">
+                <Key>
+                    <PropertyRef Name="PARAMETER_NAME"/>
+                </Key>
+                <Property Name="SERVICE_NAME" Type="Edm.String" MaxLength="100"/>
+                <Property Name="PARAMETER_NAME" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="VALUE_ID" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="INTERFACE_TYPE1">
+                <Key>
+                    <PropertyRef Name="INTERFACE_TYPE"/>
+                </Key>
+                <Property Name="INTERFACE_TYPE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="TYPE_NAME" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="INTERFACE_PARAMS">
+                <Key>
+                    <PropertyRef Name="INTERFACE_TYPE"/>
+                    <PropertyRef Name="PARAMETER_ID"/>
+                </Key>
+                <Property Name="INTERFACE_TYPE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="PARAMETER_ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="PARAMETER_NAME" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="INTERFACE_PARAMS_VALUE">
+                <Key>
+                    <PropertyRef Name="INTERFACE_TYPE"/>
+                    <PropertyRef Name="PARAMETER_ID"/>
+                    <PropertyRef Name="VALUE_ID"/>
+                </Key>
+                <Property Name="INTERFACE_TYPE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="PARAMETER_ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="VALUE_ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="VALUE_NAME" Type="Edm.String" MaxLength="200"/>
+                <Property Name="POSITION" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="INTERFACE_SERV_CONFIG">
+                <Key>
+                    <PropertyRef Name="SERVICE_ID"/>
+                    <PropertyRef Name="INTERFACE_TYPE"/>
+                    <PropertyRef Name="PARAMETER_ID"/>
+                </Key>
+                <Property Name="SERVICE_ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="INTERFACE_TYPE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="PARAMETER_ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="VALUE_ID" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="interface_ext_log">
+                <Key>
+                    <PropertyRef Name="SERVICE_ID"/>
+                    <PropertyRef Name="Connection"/>
+                </Key>
+                <Property Name="SERVICE_ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="Path" Type="Edm.String"/>
+                <Property Name="Connection" Type="Edm.String" Nullable="false"/>
+                <Property Name="Auth_type" Type="Edm.String"/>
+                <Property Name="Approval_type" Type="Edm.String"/>
+                <Property Name="Credentials" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="Config_Job_Status">
+                <Key>
+                    <PropertyRef Name="JOb_NAME"/>
+                    <PropertyRef Name="REQ_TYPE"/>
+                </Key>
+                <Property Name="JOb_NAME" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="REQ_TYPE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="Time" Type="Edm.String" MaxLength="50"/>
+                <Property Name="STATUS" Type="Edm.String" MaxLength="25"/>
+            </EntityType>
+            <EntityType Name="INTERFACELOGINFO">
+                <Key>
+                    <PropertyRef Name="LOGID"/>
+                    <PropertyRef Name="STATUS_TYPE"/>
+                    <PropertyRef Name="STATUS_CODE"/>
+                </Key>
+                <Property Name="LOGID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="INTERAFACE_NAME" Type="Edm.String" MaxLength="100"/>
+                <Property Name="INTERFACE_TYPE" Type="Edm.String" MaxLength="50"/>
+                <Property Name="STATUS_TYPE" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="STATUS_CODE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="MESSAGE" Type="Edm.String"/>
+                <Property Name="PAYLOAD" Type="Edm.String"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+            </EntityType>
+            <EntityType Name="partialproduct_header">
+                <Key>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="LOCATION_ID"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PRODUCT_DESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PRODUCT_TYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="REF_PRODID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="partialproduct_item">
+                <Key>
+                    <PropertyRef Name="PRODUCT_ID"/>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="CLASS_NUM"/>
+                    <PropertyRef Name="CHARACTERSTIC_NUM"/>
+                    <PropertyRef Name="VALUE_NUM"/>
+                    <PropertyRef Name="CHARACTERISTIC_VALUE"/>
+                </Key>
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="CLASS_NUM" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="CHARACTERSTIC_NUM" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="VALUE_NUM" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="CHARACTERISTIC_VALUE" Type="Edm.String" MaxLength="70" Nullable="false"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.Date"/>
+                <Property Name="CHANGED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.Date"/>
+                <Property Name="CREATED_TIME" Type="Edm.TimeOfDay"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="PRODUCTION_CONSUMPTION">
+                <Key>
+                    <PropertyRef Name="LOCATION_ID"/>
+                    <PropertyRef Name="SALES_DOCUMENT"/>
+                    <PropertyRef Name="SALES_DOCUMENT_ITEM"/>
+                    <PropertyRef Name="CONFIG_MAT"/>
+                    <PropertyRef Name="COMPONENT"/>
+                    <PropertyRef Name="COMP_LOC"/>
+                </Key>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="SALES_DOCUMENT" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_DOCUMENT_ITEM" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CONFIG_MAT" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="COMPONENT" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="COMP_LOC" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="PARENT_MAT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PARENT_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="COMP_PROCURE_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="QUANTITY" Type="Edm.Double"/>
+                <Property Name="PROD_AVAILABILITY_DT" Type="Edm.Date"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <ComplexType Name="interactionstype_RESPONSE">
+                <Property Name="MESSAGE" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_LOCATION_STRC">
+                <Property Name="MANDT" Type="Edm.String" MaxLength="5"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4"/>
+                <Property Name="LOCATION_DESC" Type="Edm.String" MaxLength="30"/>
+                <Property Name="LOCATION_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="LATITUDE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="LONGITUTE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD4" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD5" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_CUSTOMER_STRUC">
+                <Property Name="CUSTOMER_GROUP" Type="Edm.String" MaxLength="2"/>
+                <Property Name="CUSTOMER_DESC" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD4" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD5" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_SalesOrderDetails">
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="SALES_DOCUMENT" Type="Edm.String" MaxLength="20"/>
+                <Property Name="SALES_DOCUMENT_ITEM" Type="Edm.Int32"/>
+                <Property Name="DOC_CREATED_DATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SCHEDULE_LINE_NO" Type="Edm.Int32"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="MATERIAL_VARIANT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="REASON_4REJECTION" Type="Edm.String" MaxLength="40"/>
+                <Property Name="UOM" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CONFIRMED_QTY" Type="Edm.Int32"/>
+                <Property Name="QTY_UNITS" Type="Edm.Int32"/>
+                <Property Name="PROD_AVAILABILITY_DT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="NET_VALUE" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="CUSTOMER_GROUP" Type="Edm.String" MaxLength="10"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="10"/>
+                <Property Name="DISTR_CHANNEL" Type="Edm.String" MaxLength="10"/>
+                <Property Name="DIVISION" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SAL_DOCU_TYPE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ITEM_CREATED_DATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ITEM_CHANGE_DATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="OPEN_ORDER" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHARG" Type="Edm.String" MaxLength="40"/>
+                <Property Name="IBP_CUSTOMER" Type="Edm.String" MaxLength="40"/>
+                <Property Name="NOT_PLANNING" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ON_HAND_STOCK" Type="Edm.String" MaxLength="1"/>
+                <Property Name="IN_TRANSIT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="SHIP_FROM_LOC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="40"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="40"/>
+                <Property Name="STOCK_LOC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="TRANS_TO_LOC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="TRANS_FROM_LOC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="8"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="8"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="20"/>
+                <Property Name="ITEMS" Type="Collection(CatalogService.interactionstype_ItemDetails)" Nullable="true"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_ItemDetails">
+                <Property Name="CHARACTERSTIC" Type="Edm.String" MaxLength="30"/>
+                <Property Name="CHARACTERSTIC_VALUE" Type="Edm.String" MaxLength="50"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PROD_AVAILABILITY_DT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CLASS" Type="Edm.String" MaxLength="40"/>
+                <Property Name="CLASS_NUM" Type="Edm.Int32"/>
+                <Property Name="CHARACTERSTIC_NUM" Type="Edm.Int32"/>
+                <Property Name="VALUE_NUM" Type="Edm.Int32"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="8"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="8"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="20"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_CLASS_STRC">
+                <Property Name="INT_CLS_NUMBER" Type="Edm.Int32"/>
+                <Property Name="CLASS_TYPE" Type="Edm.String" MaxLength="3"/>
+                <Property Name="CLASS" Type="Edm.String" MaxLength="18"/>
+                <Property Name="ZDESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String"/>
+                <Property Name="CREATED_TIME" Type="Edm.String"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CLASS_CHAR" Type="Collection(CatalogService.interactionstype_CHARAC_DATA_STRUC)" Nullable="true"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_CHARAC_DATA_STRUC">
+                <Property Name="INT_CHAR" Type="Edm.Int32"/>
+                <Property Name="CHAR_NAME" Type="Edm.String" MaxLength="30"/>
+                <Property Name="CHAR_DESC" Type="Edm.String" MaxLength="50"/>
+                <Property Name="CHAR_GROUP" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CHAR_DATATYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="CHAR_CATEGORY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="MULTI_CHAR" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ENTRY_REQ" Type="Edm.String" MaxLength="1"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String"/>
+                <Property Name="CREATED_TIME" Type="Edm.String"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CHAR_VALUES" Type="Collection(CatalogService.interactionstype_CHARAC_VALUES_STRUC)" Nullable="true"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_CHARAC_VALUES_STRUC">
+                <Property Name="CHAR_VALUE" Type="Edm.String" MaxLength="70"/>
+                <Property Name="CHAR_VDESC" Type="Edm.String" MaxLength="70"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String"/>
+                <Property Name="CREATED_TIME" Type="Edm.String"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_PRODUCT_STRUC">
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PRODUCT_DESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PRODUCT_TYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="PRODUCT_FAMILY" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PRODUCT_GROUP" Type="Edm.String" MaxLength="20"/>
+                <Property Name="PRODUCT_MODEL" Type="Edm.String" MaxLength="20"/>
+                <Property Name="PRODUCT_MODEL_RANGE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="PRODUCT_SERIES" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD1" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD3" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD4" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RESERVE_FIELD5" Type="Edm.String" MaxLength="20"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String"/>
+                <Property Name="CREATED_TIME" Type="Edm.String"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="LOC_PROD" Type="Collection(CatalogService.interactionstype_LOC_PROD_STRUC)" Nullable="true"/>
+                <Property Name="PROD_CLS" Type="Collection(CatalogService.interactionstype_PROD_CLASS)" Nullable="true"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_LOC_PROD_STRUC">
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="LOTSIZE_KEY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="PROCUREMENT_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="LOTSIZE" Type="Edm.Int32"/>
+                <Property Name="PLANNING_STRATEGY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="MRP_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="MRP_TYPE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String"/>
+                <Property Name="CREATED_TIME" Type="Edm.String"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_PROD_CLASS">
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="CLINT" Type="Edm.Int32"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String"/>
+                <Property Name="CREATED_TIME" Type="Edm.String"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_partialproduct_header">
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="PRODUCT_ID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4"/>
+                <Property Name="PRODUCT_DESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PRODUCT_TYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="REF_PRODID" Type="Edm.String" MaxLength="40"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="ITEMS" Type="Collection(CatalogService.interactionstype_partialproduct_item)" Nullable="true"/>
+                <Property Name="LOC_PROD" Type="Collection(CatalogService.interactionstype_LOC_PROD_STRUC)" Nullable="true"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_partialproduct_item">
+                <Property Name="CLASS_NUM" Type="Edm.Int32"/>
+                <Property Name="CHARACTERSTIC_NUM" Type="Edm.Int32"/>
+                <Property Name="VALUE_NUM" Type="Edm.String" MaxLength="40"/>
+                <Property Name="CHARACTERISTIC_VALUE" Type="Edm.String" MaxLength="70"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_BOM_MAT_TYPE">
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4"/>
+                <Property Name="COUNTER" Type="Edm.String" MaxLength="6"/>
+                <Property Name="MAT_PARENT" Type="Edm.String"/>
+                <Property Name="MAT_CHILD" Type="Edm.String"/>
+                <Property Name="VALID_FROM" Type="Edm.Date"/>
+                <Property Name="VALID_TO" Type="Edm.Date"/>
+                <Property Name="CHILD_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="MRP_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="MRP_TYPE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="COMP_TYPE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="PHANTOM_IND" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CONFIGURABLE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CLASS_FLG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="PROD_DESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="COMPONENT_QTY" Type="Edm.Double"/>
+                <Property Name="CRITICAL_ASM" Type="Edm.String" MaxLength="1"/>
+                <Property Name="COMPONENT_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGE_NO" Type="Edm.String" MaxLength="12"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="BOM_PROCESS" Type="Edm.String"/>
+                <Property Name="TIMESTAMP" Type="Edm.String"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="BOM_OD" Type="Collection(CatalogService.interactionstype_BOM_OD_TYPE)" Nullable="true"/>
+                <Property Name="BOM_OD_DEP" Type="Collection(CatalogService.interactionstype_BOM_OD_DEP_TYPE)" Nullable="true"/>
+                <Property Name="LOC_PROD" Type="Collection(CatalogService.interactionstype_LOC_PROD_STRUC)" Nullable="true"/>
+                <Property Name="PROD_CLASS" Type="Collection(CatalogService.interactionstype_PROD_CLASS)" Nullable="true"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_BOM_OD_TYPE">
+                <Property Name="DEPENDENCY" Type="Edm.String" MaxLength="30"/>
+                <Property Name="DEP_DESC" Type="Edm.String"/>
+                <Property Name="CHANGE_NO" Type="Edm.String"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_BOM_OD_DEP_TYPE">
+                <Property Name="DEPENDENCY" Type="Edm.String" MaxLength="30"/>
+                <Property Name="LINE_NO" Type="Edm.Int32"/>
+                <Property Name="LINE" Type="Edm.String" MaxLength="72"/>
+                <Property Name="DEPENDENCY_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_VARIENT_TABLE_TYPE">
+                <Property Name="TABLE_NAME" Type="Edm.String" MaxLength="18"/>
+                <Property Name="TABLE_DESC" Type="Edm.String" MaxLength="40"/>
+                <Property Name="BOM_IND" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CON_PROFILE_IND" Type="Edm.String" MaxLength="1"/>
+                <Property Name="PROCESS_DATE" Type="Edm.Date"/>
+                <Property Name="VAR_DEF" Type="Collection(CatalogService.interactionstype_VAR_DEF_TYPE)" Nullable="true"/>
+                <Property Name="VAR_CONTNT" Type="Collection(CatalogService.interactionstype_VAR_CONTENT_TYPE)" Nullable="true"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_VAR_DEF_TYPE">
+                <Property Name="TABLE_NAME" Type="Edm.String" MaxLength="18"/>
+                <Property Name="CHAR_NAME" Type="Edm.String" MaxLength="30"/>
+                <Property Name="CHAR_KEY" Type="Edm.String" MaxLength="1"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_VAR_CONTENT_TYPE">
+                <Property Name="TABLE_NAME" Type="Edm.String" MaxLength="18"/>
+                <Property Name="ROW_ID" Type="Edm.Int32"/>
+                <Property Name="COLUMN_ID" Type="Edm.Int32"/>
+                <Property Name="CHAR_NAME" Type="Edm.String" MaxLength="30"/>
+                <Property Name="CHAR_NUM" Type="Edm.Int32"/>
+                <Property Name="CHARACTERISTIC_VALUE" Type="Edm.String" MaxLength="70"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_PRODUCTION_CON">
+                <Property Name="LOCATION_ID" Type="Edm.String" MaxLength="4"/>
+                <Property Name="SALES_DOCUMENT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SALES_DOCUMENT_ITEM" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CONFIG_MAT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="COMPONENT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="COMP_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="PARENT_MAT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PARENT_LOC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="COMP_PROCURE_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="QUANTITY" Type="Edm.Double"/>
+                <Property Name="PROD_AVAILABILITY_DT" Type="Edm.Date"/>
+                <Property Name="DELETE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_SALES_PRODUCTION_ORDERS">
+                <Property Name="SALES_DOCUMENT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SALES_DOCUMENT_ITEM" Type="Edm.String" MaxLength="10"/>
+                <Property Name="AUFNR" Type="Edm.String" MaxLength="12"/>
+                <Property Name="PARENT_MAT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="QUANTITY" Type="Edm.Double"/>
+                <Property Name="ORDER_TYPE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_BY" Type="Edm.String" MaxLength="12"/>
+                <Property Name="CREATED_DATE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_TIME" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="12"/>
+            </ComplexType>
+            <ComplexType Name="interactionstype_REPROCEDURE_S4_LOG_TYPE">
+                <Property Name="MANDT" Type="Edm.String" MaxLength="3"/>
+                <Property Name="OBJECT_NAME" Type="Edm.String" MaxLength="50"/>
+                <Property Name="OBJECT_VALUE" Type="Edm.String" MaxLength="50"/>
+                <Property Name="DATE_OF_ERROR" Type="Edm.Date"/>
+                <Property Name="TIME_OF_ERROR" Type="Edm.String"/>
+                <Property Name="MESSAGE_CLASS" Type="Edm.String" MaxLength="20"/>
+                <Property Name="MESSAGE_NUMBER" Type="Edm.Int32"/>
+                <Property Name="MESSAGE_TYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="MESSAGE" Type="Edm.String"/>
+                <Property Name="MESSAGE_V1" Type="Edm.String" MaxLength="50"/>
+                <Property Name="MESSAGE_V2" Type="Edm.String" MaxLength="50"/>
+                <Property Name="MESSAGE_V3" Type="Edm.String" MaxLength="50"/>
+                <Property Name="MESSAGE_V4" Type="Edm.String" MaxLength="50"/>
+            </ComplexType>
+            <Function Name="VC_interface" IsBound="false" IsComposable="false">
+                <Parameter Name="FLAG" Type="Edm.String"/>
+                <Parameter Name="Data" Type="Edm.String"/>
+                <ReturnType Type="Edm.String"/>
+            </Function>
+            <Action Name="insertLocation" IsBound="false">
+                <Parameter Name="Location" Type="Collection(CatalogService.interactionstype_LOCATION_STRC)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertCutomer" IsBound="false">
+                <Parameter Name="Customer" Type="Collection(CatalogService.interactionstype_CUSTOMER_STRUC)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertSalesOrder" IsBound="false">
+                <Parameter Name="SALESORDER" Type="Collection(CatalogService.interactionstype_SalesOrderDetails)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertClassCharac" IsBound="false">
+                <Parameter Name="CLASS" Type="Collection(CatalogService.interactionstype_CLASS_STRC)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertProduct" IsBound="false">
+                <Parameter Name="PRODUCT" Type="Collection(CatalogService.interactionstype_PRODUCT_STRUC)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertPartialProduct" IsBound="false">
+                <Parameter Name="PARTIALPRODUCT" Type="Collection(CatalogService.interactionstype_partialproduct_header)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertBomDepn" IsBound="false">
+                <Parameter Name="BOM" Type="Collection(CatalogService.interactionstype_BOM_MAT_TYPE)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertVarientTable" IsBound="false">
+                <Parameter Name="VARIANT_TABLE" Type="Collection(CatalogService.interactionstype_VARIENT_TABLE_TYPE)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertProductionConsumption" IsBound="false">
+                <Parameter Name="PRODUCTION_CON" Type="Collection(CatalogService.interactionstype_PRODUCTION_CON)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Action Name="insertSalesProductionOrder" IsBound="false">
+                <Parameter Name="SALES_PRODUCTION_ORDER" Type="Collection(CatalogService.interactionstype_SALES_PRODUCTION_ORDERS)" Nullable="true"/>
+                <ReturnType Type="CatalogService.interactionstype_RESPONSE"/>
+            </Action>
+            <Function Name="deleteInterfaceLogs" IsBound="false" IsComposable="false">
+                <ReturnType Type="Edm.String"/>
+            </Function>
+            <Function Name="process_dependency" IsBound="false" IsComposable="false">
+                <Parameter Name="UID" Type="Edm.String"/>
+                <Parameter Name="OD" Type="Edm.String"/>
+                <ReturnType Type="Edm.String"/>
+            </Function>
+            <Function Name="vaildateEntity" IsBound="false" IsComposable="false">
+                <Parameter Name="Flag" Type="Edm.String"/>
+                <Parameter Name="entityparam" Type="Edm.String"/>
+                <ReturnType Type="Edm.String"/>
+            </Function>
+            <Function Name="pushToVCP" IsBound="false" IsComposable="false">
+                <Parameter Name="Flag" Type="Edm.String"/>
+                <Parameter Name="payload" Type="Edm.String"/>
+                <ReturnType Type="Edm.String"/>
+            </Function>
+            <Function Name="ExportToVCP" IsBound="false" IsComposable="false">
+                <ReturnType Type="Edm.String"/>
+            </Function>
+            <Action Name="REPROCEDURE_S4_LOG" IsBound="false">
+                <Parameter Name="FLAG" Type="Edm.String"/>
+                <Parameter Name="DATA" Type="Collection(CatalogService.interactionstype_REPROCEDURE_S4_LOG_TYPE)" Nullable="true"/>
+                <ReturnType Type="Collection(CatalogService.interactionstype_REPROCEDURE_S4_LOG_TYPE)" Nullable="true"/>
+            </Action>
+            <Annotations Target="CatalogService.LOCATION_STB/LOCATION_ID">
+                <Annotation Term="Common.Label" String="Location "/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/LOCATION_DESC">
+                <Annotation Term="Common.Label" String="Location Description"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/LOCATION_TYPE">
+                <Annotation Term="Common.Label" String="Location Type"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/LATITUDE">
+                <Annotation Term="Common.Label" String="Latitude"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/LONGITUTE">
+                <Annotation Term="Common.Label" String="Longitude"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/RESERVE_FIELD1">
+                <Annotation Term="Common.Label" String="Reserve Field1"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/RESERVE_FIELD2">
+                <Annotation Term="Common.Label" String="Reserve Field2"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/RESERVE_FIELD3">
+                <Annotation Term="Common.Label" String="Reserve Field3"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/RESERVE_FIELD4">
+                <Annotation Term="Common.Label" String="Reserve Field4"/>
+            </Annotations>
+            <Annotations Target="CatalogService.LOCATION_STB/RESERVE_FIELD5">
+                <Annotation Term="Common.Label" String="Reserve Field5"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_ID">
+                <Annotation Term="Common.Label" String="Configurable Product"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_DESC">
+                <Annotation Term="Common.Label" String="Product Description"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_TYPE">
+                <Annotation Term="Common.Label" String="Product Family"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_FAMILY">
+                <Annotation Term="Common.Label" String="Product Group"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_GROUP">
+                <Annotation Term="Common.Label" String="Product Model"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_MODEL">
+                <Annotation Term="Common.Label" String="Product Range"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_MODEL_RANGE">
+                <Annotation Term="Common.Label" String="Product Series"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/PRODUCT_SERIES">
+                <Annotation Term="Common.Label" String="Product Type"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/RESERVE_FIELD1">
+                <Annotation Term="Common.Label" String="Reserve Field1"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/RESERVE_FIELD2">
+                <Annotation Term="Common.Label" String="Reserve Field2"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/RESERVE_FIELD3">
+                <Annotation Term="Common.Label" String="Reserve Field3"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/RESERVE_FIELD4">
+                <Annotation Term="Common.Label" String="Reserve Field4"/>
+            </Annotations>
+            <Annotations Target="CatalogService.PRODUCT_STB/RESERVE_FIELD5">
+                <Annotation Term="Common.Label" String="Reserve Field5"/>
+            </Annotations>
+            <Annotations Target="CatalogService.customer_group/CUSTOMER_GROUP">
+                <Annotation Term="Common.Label" String="Customer Group"/>
+            </Annotations>
+            <Annotations Target="CatalogService.customer_group/CUSTOMER_DESC">
+                <Annotation Term="Common.Label" String="Customer Description"/>
+            </Annotations>
+            <Annotations Target="CatalogService.customer_group/RESERVE_FIELD1">
+                <Annotation Term="Common.Label" String="Reserve Field1"/>
+            </Annotations>
+            <Annotations Target="CatalogService.customer_group/RESERVE_FIELD2">
+                <Annotation Term="Common.Label" String="Reserve Field2"/>
+            </Annotations>
+            <Annotations Target="CatalogService.customer_group/RESERVE_FIELD3">
+                <Annotation Term="Common.Label" String="Reserve Field3"/>
+            </Annotations>
+            <Annotations Target="CatalogService.customer_group/RESERVE_FIELD4">
+                <Annotation Term="Common.Label" String="Reserve Field4"/>
+            </Annotations>
+            <Annotations Target="CatalogService.customer_group/RESERVE_FIELD5">
+                <Annotation Term="Common.Label" String="Reserve Field5"/>
+            </Annotations>
+            <Annotations Target="CatalogService.INTERFACELOGINFO/LOGID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogService.INTERFACELOGINFO/CREATED_DATE">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogService.INTERFACELOGINFO/CREATED_TIME">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogService.VC_interface(Edm.String,Edm.String)/FLAG">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.VC_interface(Edm.String,Edm.String)/Data">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.process_dependency(Edm.String,Edm.String)/UID">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.process_dependency(Edm.String,Edm.String)/OD">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.vaildateEntity(Edm.String,Edm.String)/Flag">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.vaildateEntity(Edm.String,Edm.String)/entityparam">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.pushToVCP(Edm.String,Edm.String)/Flag">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.pushToVCP(Edm.String,Edm.String)/payload">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_ID">
+                <Annotation Term="Common.Label" String="Configurable Product"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_DESC">
+                <Annotation Term="Common.Label" String="Product Description"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_TYPE">
+                <Annotation Term="Common.Label" String="Product Family"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_FAMILY">
+                <Annotation Term="Common.Label" String="Product Group"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_GROUP">
+                <Annotation Term="Common.Label" String="Product Model"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_MODEL">
+                <Annotation Term="Common.Label" String="Product Range"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_MODEL_RANGE">
+                <Annotation Term="Common.Label" String="Product Series"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/PRODUCT_SERIES">
+                <Annotation Term="Common.Label" String="Product Type"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/RESERVE_FIELD1">
+                <Annotation Term="Common.Label" String="Reserve Field1"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/RESERVE_FIELD2">
+                <Annotation Term="Common.Label" String="Reserve Field2"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/RESERVE_FIELD3">
+                <Annotation Term="Common.Label" String="Reserve Field3"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/RESERVE_FIELD4">
+                <Annotation Term="Common.Label" String="Reserve Field4"/>
+            </Annotations>
+            <Annotations Target="CatalogService.interactionstype_PRODUCT_STRUC/RESERVE_FIELD5">
+                <Annotation Term="Common.Label" String="Reserve Field5"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,409 @@
+<mvc:View
+  xmlns:tnt="sap.tnt"
+  controllerName="vcpif.vcpconfigtable.controller.View2"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout"
+  displayBlock="true"
+  xmlns="sap.m"
+>
+  <Page showHeader="false">
+    <OverflowToolbar id="toolbar">
+        <ToolbarSpacer />
+      <Title text="Details"  textAlign="Center" />
+      <ToolbarSpacer />
+      <Button
+        icon="sap-icon://sys-help-2"
+        press="onHelp2"
+        tooltip="Help"
+      />
+      <!-- <Button text="Help" icon="sap-icon://sys-help" press="onHelp" tooltip="Help"></Button> -->
+      <Button
+        icon="sap-icon://decline"
+        press="onClose"
+      />
+    </OverflowToolbar>
+
+    <Tree
+      id="tree"
+    items="{
+        path: 'treeModel>/items',
+        parameters: {
+            arrayNames: ['node']
+        }
+    }"
+    >
+      <items>
+        <CustomTreeItem id="_IDGenCustomTreeItem1">
+          <VBox>
+            <FlexBox
+              direction="Row"
+              justifyContent="Start"
+              alignItems="Center"
+              wrap="NoWrap"
+              fitContainer="true"
+            >
+              <VBox id="idAuth">
+                <HBox>
+                  <Label
+                    class="sapUiTinyMarginTop"
+                    text="{treeModel>typeName}"
+                    labelFor="idcmb"
+                    width="200px"
+                    visible="{= ${treeModel>typeName} !== 'Path'}"
+                  />
+                  <ComboBox
+                    id="idcmb"
+                    class="cmb"
+                    visible="{treeModel>key}"
+                    selectedKey="{treeModel>selKey}"
+                    selectionChange="onChange"
+                    width="200px"
+                  >
+                    <core:Item
+                      key="AU"
+                      enabled="{=(${treeModel>typeName}!== 'Read' &amp;&amp; ${treeModel>typeName}!=='Create' &amp;&amp; ${serDesc==='Job Feed'}) ? true:${treeModel>typeName}!=='Read' &amp;&amp; ${treeModel>serDesc}!=='Job Feed'?true:false }"
+                      text="Automated Approval"
+                    />
+                    <core:Item
+                      key="M"
+                      enabled="{=(${treeModel>typeName}!== 'Read' &amp;&amp; ${treeModel>typeName}!=='Create' &amp;&amp; ${treeModel>serDesc==='Job Feed'}) ? true:${treeModel>typeName}!=='Read' &amp;&amp; ${treeModel>serDesc}!=='Job Feed'?true:false }"
+                      text="Manual Approval"
+                    />
+                    <core:Item
+                      key="A"
+                      text="Active"
+                    />
+                    <core:Item
+                      key="N"
+                      text="Inactive"
+                    />
+                  </ComboBox>
+                </HBox>
+              </VBox>
+            </FlexBox>
+          </VBox>
+
+          <HBox
+            justifyContent="End"
+            id="idBtn"
+            visible="{=${treeModel>typeName}!=='API' ? false : true }"
+            width="100%"
+          >
+            <Button
+              id="idBtn1"
+              text="Save"
+              type="Emphasized"
+              class = "sapUiTinyMarginEnd"
+              press="onSubmitChanges"
+            />
+            <Button
+              id="idBtn2"
+              text="Cancel"
+              press="onCancel"
+            />
+          </HBox>
+        </CustomTreeItem>
+      </items>
+    </Tree>
+
+    <VBox
+      id="Vbox"
+      visible="true"
+      width="100%"
+    >
+      <FlexBox justifyContent="End">
+        <Button
+          text="Add"
+          press="onAdd"
+        />
+      </FlexBox>
+      <List
+        id="idList"
+        items="{/items}"
+      >
+        <items>
+          <CustomListItem class="sapUiResponsiveMargin">
+            <Panel headerText="  Connection {len}">
+              <FlexBox
+                justifyContent="End"
+                direction="Row"
+                wrap="NoWrap"
+                fitContainer="true"
+              >
+                <Button
+                  icon="sap-icon://decline"
+                  press="onDecline1"
+                />
+              </FlexBox>
+              <VBox>
+                <HBox>
+                  <Text
+                    width="150px"
+                    text="Connection Name"
+                  />
+
+                  <Text text="{Connection}" />
+                </HBox>
+
+                <HBox>
+                  <Text
+                    width="150px"
+                    text="Path  "
+                  />
+
+                  <Text text="{Path}" />
+                </HBox>
+                <HBox>
+                  <Text
+                    width="150px"
+                    text="Auth _type "
+                  />
+                  <Text text="{Auth_type}" />
+                </HBox>
+
+                <HBox visible="{=${Auth_type}!=='Basic' ? false : true }">
+                  <VBox>
+                    <HBox>
+                      <Text
+                        width="150px"
+                        text="UserName"
+                      />
+                      <Text text="{username}" />
+                    </HBox>
+
+                    <HBox>
+                      <Text
+                        width="150px"
+                        text="Password"
+                      />
+                      <Text text="{password}" />
+                    </HBox>
+                  </VBox>
+                </HBox>
+
+                <HBox visible="{=${Auth_type}!=='oAuth2.0' ? false : true }">
+                  <VBox>
+                    <HBox>
+                      <Text
+                        width="150px"
+                        text="ClientId"
+                      />
+                      <Text text="{clientId}" />
+                    </HBox>
+                    <HBox>
+                      <Text
+                        width="150px"
+                        text="Client SecretId"
+                      />
+                      <Text text="{secretId}" />
+                    </HBox>
+                    <HBox>
+                      <Text
+                        width="150px"
+                        text="Token url"
+                      />
+                      <Text text="{tokenurl}" />
+                    </HBox>
+                  </VBox>
+                </HBox>
+
+                <HBox
+                  visible="{=${Auth_type}!=='oAuth2.0 JWT' ? false : true }"
+                >
+                  <Text
+                    width="150px"
+                    text="Token url"
+                  />
+                  <Text text="{tokenurl}" />
+                </HBox>
+
+                <CheckBox
+                  text="Manual Approval"
+                  selected="{=${Approval_type}!=='Manual' ? false : true }"
+                  class="checkBox"
+                  select="onCheck"
+                />
+              </VBox>
+            </Panel>
+          </CustomListItem>
+        </items>
+      </List>
+
+      <List
+        items="{/items}"
+        id="List125"
+        class="sapUiSmallMarginEnd"
+        visible="false"
+      >
+        <items>
+          <CustomListItem class="sapUiResponsiveMargin">
+            <Panel
+              headerText="{name}"
+              width="100%"
+              height="auto"
+            >
+              <FlexBox
+                justifyContent="End"
+                direction="Row"
+                wrap="NoWrap"
+                fitContainer="true"
+              >
+                <Button
+                  icon="sap-icon://decline"
+                  press="onDecline"
+                />
+              </FlexBox>
+              <FlexBox
+                alignItems="Center"
+                alignContent="Center"
+                justifyContent="Start"
+                direction="Row"
+                wrap="NoWrap"
+                fitContainer="true"
+              >
+                <Text
+                  text="Connection Name"
+                  class="sapUiSmallMarginEnd"
+                  width="150px"
+                />
+                <Input
+                  width="100%"
+                  placeholder="**"
+                  class="sapUiSmallMarginEnd"
+                />
+              </FlexBox>
+              <FlexBox
+                alignItems="Start"
+                justifyContent="Start"
+              >
+                <Text
+                  text="Path"
+                  class="sapUiSmallMarginEnd"
+                  width="150px"
+                />
+                <Input
+                  width="100%"
+                  placeholder="**"
+                  class="sapUiSmallMarginEnd"
+                />
+              </FlexBox>
+              <FlexBox
+                alignItems="Start"
+                justifyContent="Start"
+              >
+                <Text
+                  text="Auth Type"
+                  class="sapUiSmallMarginEnd"
+                  width="150px"
+                />
+                <ComboBox
+                  width="150px"
+                  class="sapUiSmallMarginEnd"
+                  selectionChange="Auth_setter"
+                >
+                  <items>
+                    <core:Item text="NoAuth" />
+                    <core:Item text="Basic" />
+                    <core:Item text="oAuth2.0" />
+                    <core:Item text="oAuth2.0 JWT" />
+                  </items>
+                </ComboBox>
+              </FlexBox>
+              <VBox>
+                <HBox>
+                  <Text
+                    text="Username"
+                    width="150px"
+                    visible="{username}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                  <Input
+                    visible="{username}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                </HBox>
+              </VBox>
+              <VBox>
+                <HBox>
+                  <Text
+                    text="Password"
+                    width="150px"
+                    visible="{password}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                  <Input
+                    visible="{password}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                </HBox>
+              </VBox>
+              <VBox>
+                <HBox>
+                  <Text
+                    text="Client ID"
+                    width="150px"
+                    visible="{clientId}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                  <Input
+                    visible="{clientId}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                </HBox>
+              </VBox>
+              <VBox>
+                <HBox>
+                  <Text
+                    text="Client Secret "
+                    width="150px"
+                    visible="{clientSecret}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                  <Input
+                    visible="{clientSecret}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                </HBox>
+              </VBox>
+              <VBox>
+                <HBox>
+                  <Text
+                    text="Token Url"
+                    width="150px"
+                    visible="{TokenUrl}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                  <Input
+                    visible="{TokenUrl}"
+                    class="sapUiSmallMarginEnd"
+                  />
+                </HBox>
+                <HBox>
+                  <CheckBox
+                    text="Manual Approval"
+                    class="checkBox"
+                  />
+                </HBox>
+              </VBox>
+            </Panel>
+          </CustomListItem>
+        </items>
+      </List>
+    </VBox>
+        <VBox id="vboxContainer">
+        <!-- The time delay ComboBox will be added here by the controller -->
+    </VBox>
+
+    <footer>
+      <Toolbar id="footer">
+        <ToolbarSpacer />
+        <Button
+          text="Submit"
+          type="Emphasized"
+          press="External_db_call"
+        />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>

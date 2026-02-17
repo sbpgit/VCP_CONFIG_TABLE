@@ -1,0 +1,32 @@
+<mvc:View controllerName="vcpif.vcpconfigtable.controller.View3"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:l="sap.ui.layout" class="sapUiContentPadding">
+
+           <OverflowToolbar id="toolbar2" >
+        <Title text="Data Handling Options"/>
+        <ToolbarSpacer/>
+        
+        <Button icon="sap-icon://decline" press="onClose2"></Button>
+
+         </OverflowToolbar>
+         
+  <VBox class="sapUiSmallMargin">
+  <ScrollContainer height="40rem" vertical='true'>
+        <Text text="This document provides an overview of the different data handling options available and the corresponding actions based on user selections."></Text>
+        <VBox id="idApi">
+        <Text text="1. API:" class="bold"></Text>
+        <Text text= ""  id="Api_Cobntrol"  ></Text>
+        </VBox>
+        <VBox id="idManual">
+        <Text text="2. Manual:" class="bold"></Text>
+        <Text text="Users are required to open the manual application to handle the data transfer."></Text>
+         </VBox>
+        <VBox id="idExternal">
+        <Text text="3. External:" class="bold"></Text>
+        <Text text="The system will contact external APIs for data handling."></Text>
+        </VBox>
+
+        </ScrollContainer>
+
+      </VBox>
+</mvc:View>
